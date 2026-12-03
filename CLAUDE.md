@@ -127,9 +127,20 @@ A interface não muda. A implementação troca.
 
 ```
 tipo(escopo): descrição em português
+corpo opcional em até 2 linhas adicionais
 ```
 
 Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`, `perf`  
-Exemplo: `feat(importacao): adiciona parser de CSV do Nubank`
+Exemplo:
+```
+feat(importacao): adiciona parser de CSV do Nubank
 
-Um commit = uma mudança lógica. Nunca commitar segredo ou arquivo de máquina.
+Lê arquivo exportado pelo app, normaliza encoding e retorna
+List<Transaction> sem persistir — adaptador stateless.
+```
+
+Regras:
+- Máximo 3 linhas no total (título + 2 de corpo).
+- Título em português, imperativo, sem ponto final.
+- Corpo só quando o título não for suficiente para o motivo da mudança.
+- Um commit = uma mudança lógica. Nunca commitar segredo ou arquivo de máquina.
